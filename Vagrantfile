@@ -1,3 +1,4 @@
+require_relative 'port_check_patch'
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 
