@@ -1,6 +1,7 @@
 .vagrant
 vagrant
 .git
+.github
 docs
 .gitignore
 README.MD
@@ -16,5 +17,11 @@ vendor
 var/cache/*
 var/log/*
 .env.local
-docker/*
+docker
 !docker/services.d
+Dockerfile
+docker-compose*
+README.md
+build.sh
+.dockerignore
+.env.test

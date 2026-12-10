@@ -11,6 +11,7 @@ RUN apk upgrade && apk add --no-cache yarn && \
   composer i --no-scripts && \
   yarn install --immutable && \
   yarn prod && \
-  apk del yarn
+  apk del yarn && \
+  rm -rf node_modules .yarn package.json yarn.lock assets symfony.lock composer.lock .yarnrc.yml .babelrc webpack.config.mjs tsconfig.json
 
 EXPOSE 80
