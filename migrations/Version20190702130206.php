@@ -19,9 +19,6 @@ final class Version20190702130206 extends AbstractMigration
 
     public function up(Schema $schema) : void
     {
-        // this up() migration is auto-generated, please modify it to your needs
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() !== 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('CREATE TABLE custom_metric_datapoint (id INT AUTO_INCREMENT NOT NULL, metric_id INT NOT NULL, hash_id VARCHAR(25) NOT NULL, created INT NOT NULL, value INT NOT NULL, UNIQUE INDEX UNIQ_2A126E373F7D58D2 (hash_id), INDEX IDX_2A126E37A952D583 (metric_id), INDEX custommetricdatapoint_hashid_idx (hash_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ENGINE = InnoDB');
         $this->addSql('CREATE TABLE maintenance (id INT AUTO_INCREMENT NOT NULL, status_id INT NOT NULL, deleted_by_id INT DEFAULT NULL, created_by_id INT NOT NULL, hash_id VARCHAR(25) NOT NULL, name VARCHAR(255) NOT NULL, purpose LONGTEXT NOT NULL, scheduled_for INT NOT NULL, visibility TINYINT(1) NOT NULL, created INT NOT NULL, updated INT NOT NULL, anticipated_end INT DEFAULT NULL, deleted_on INT DEFAULT NULL, UNIQUE INDEX UNIQ_2F84F8E93F7D58D2 (hash_id), INDEX IDX_2F84F8E96BF700BD (status_id), INDEX IDX_2F84F8E9C76F1F52 (deleted_by_id), INDEX IDX_2F84F8E9B03A8386 (created_by_id), INDEX maintenance_hashid_idx (hash_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ENGINE = InnoDB');
         $this->addSql('CREATE TABLE subscription (id INT AUTO_INCREMENT NOT NULL, hash_id VARCHAR(25) NOT NULL, email VARCHAR(255) NOT NULL, created INT NOT NULL, updated INT NOT NULL, UNIQUE INDEX UNIQ_A3C664D33F7D58D2 (hash_id), INDEX subscription_hashid_idx (hash_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ENGINE = InnoDB');
@@ -82,9 +79,6 @@ final class Version20190702130206 extends AbstractMigration
 
     public function down(Schema $schema) : void
     {
-        // this down() migration is auto-generated, please modify it to your needs
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() !== 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE maintenance_update DROP FOREIGN KEY FK_B2D80371F6C202BC');
         $this->addSql('ALTER TABLE google_calendar_event DROP FOREIGN KEY FK_CF125D6FF6C202BC');
         $this->addSql('ALTER TABLE maintenance_service DROP FOREIGN KEY FK_986BDF40F6C202BC');

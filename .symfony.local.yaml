@@ -1,0 +1,8 @@
+# HTTP server settings
+http:
+    port: 80
+    use_gzip: true
+    allow_cors: true
+
+# run the server in the background
+daemon: false

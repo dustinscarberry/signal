@@ -1,0 +1,15 @@
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: signal-mariadb
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: vagrant
+      MARIADB_DATABASE: demo
+      MARIADB_USER: vagrant
+      MARIADB_PASSWORD: vagrant
+    volumes:
+      - signal_mariadb_data:/var/lib/mysql
+volumes:
+  signal_mariadb_data:
